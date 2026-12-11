@@ -1,0 +1,174 @@
+{
+  "format": "ebl-sample-catalog",
+  "version": 1,
+  "entries": [
+    {
+      "id": "s-primarySchool1Sample",
+      "title": "Primeros pasos con el robot",
+      "description": "",
+      "builtin": "primarySchool1Sample"
+    },
+    {
+      "id": "s-primarySchool2Sample",
+      "title": "Movimientos y sensor de distancia",
+      "description": "",
+      "builtin": "primarySchool2Sample"
+    },
+    {
+      "id": "s-returnSample",
+      "title": "Devolver un valor desde un bloque",
+      "description": "",
+      "builtin": "returnSample"
+    },
+    {
+      "id": "s-multiReturnSample",
+      "title": "Suma y diferencia con un bloque",
+      "description": "",
+      "builtin": "multiReturnSample"
+    },
+    {
+      "id": "s-batterySample",
+      "title": "Tensión y corriente de la batería",
+      "description": "",
+      "builtin": "batterySample"
+    },
+    {
+      "id": "s-pidSample",
+      "title": "Cálculo PID sin motores",
+      "description": "",
+      "builtin": "pidSample"
+    },
+    {
+      "id": "s-gyroSample",
+      "title": "Ángulo y velocidad del giroscopio",
+      "description": "",
+      "builtin": "gyroSample"
+    },
+    {
+      "id": "s-displaySample",
+      "title": "Mostrar texto, imagen y número",
+      "description": "",
+      "builtin": "displaySample"
+    },
+    {
+      "id": "s-motorStopSample",
+      "title": "Comparar modos de parada",
+      "description": "",
+      "builtin": "motorStopSample"
+    },
+    {
+      "id": "s-tankFiniteSample",
+      "title": "Velocidad independiente por tiempo y ángulo",
+      "description": "",
+      "builtin": "tankFiniteSample"
+    },
+    {
+      "id": "s-motorPowerSample",
+      "title": "Comparar velocidad y potencia",
+      "description": "",
+      "builtin": "motorPowerSample"
+    },
+    {
+      "id": "s-parallelSample",
+      "title": "Avanzar y medir en paralelo",
+      "description": "",
+      "builtin": "parallelSample"
+    },
+    {
+      "id": "s-eventSample",
+      "title": "Detener con el sensor táctil",
+      "description": "",
+      "builtin": "eventSample"
+    },
+    {
+      "id": "s-messageSample",
+      "title": "Medir al recibir un mensaje",
+      "description": "",
+      "builtin": "messageSample"
+    },
+    {
+      "id": "s-movementRampSample",
+      "title": "Aceleración y deceleración",
+      "description": "",
+      "builtin": "movementRampSample"
+    },
+    {
+      "id": "s-rampSample",
+      "title": "Comparar rampas trapezoidal y en S",
+      "description": "",
+      "builtin": "rampSample"
+    },
+    {
+      "id": "s-soundSample",
+      "title": "Reproducir dos tonos",
+      "description": "",
+      "builtin": "soundSample"
+    },
+    {
+      "id": "s-motorSample",
+      "title": "Mover el motor L del puerto B",
+      "description": "",
+      "builtin": "motorSample"
+    },
+    {
+      "id": "s-driveSample",
+      "title": "Avanzar y retroceder",
+      "description": "",
+      "builtin": "driveSample"
+    },
+    {
+      "id": "s-movementBasicSample",
+      "title": "Avanzar con los motores configurados",
+      "description": "",
+      "builtin": "movementBasicSample"
+    },
+    {
+      "id": "s-movementSwitchSample",
+      "title": "Cambiar motores durante el programa",
+      "description": "",
+      "builtin": "movementSwitchSample"
+    },
+    {
+      "id": "s-movementMyBlockSample",
+      "title": "Mover el robot con un bloque propio",
+      "description": "",
+      "builtin": "movementMyBlockSample"
+    },
+    {
+      "id": "s-spinSample",
+      "title": "Girar sobre el eje",
+      "description": "",
+      "builtin": "spinSample"
+    },
+    {
+      "id": "s-sensorMotorSample",
+      "title": "Detener a una distancia",
+      "description": "",
+      "builtin": "sensorMotorSample"
+    },
+    {
+      "id": "s-colorSample",
+      "title": "Emitir un tono al detectar rojo",
+      "description": "",
+      "builtin": "colorSample"
+    },
+    {
+      "id": "s-controlSample",
+      "title": "Variables y condiciones",
+      "description": "",
+      "builtin": "controlSample"
+    },
+    {
+      "id": "s-sampleData",
+      "title": "Registrar datos en CSV y usar listas",
+      "description": "",
+      "builtin": "sampleData"
+    },
+    {
+      "id": "s-sampleSteering",
+      "title": "Controlar la dirección del robot",
+      "description": "",
+      "builtin": "sampleSteering"
+    }
+  ]
+}

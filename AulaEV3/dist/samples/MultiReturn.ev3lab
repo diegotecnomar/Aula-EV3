@@ -1,0 +1,260 @@
+{
+  "format": "ev3-block-lab",
+  "version": 1,
+  "appVersion": "0.25.1",
+  "ev3ProjectName": "EV3Lab",
+  "programName": "MultiReturn",
+  "pairMode": "independent",
+  "workspace": {
+    "variables": [
+      {
+        "id": "multi-valor1",
+        "name": "Valor 1"
+      },
+      {
+        "id": "multi-valor2",
+        "name": "Valor 2"
+      }
+    ],
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "ev3_start",
+          "x": 40,
+          "y": 35,
+          "next": {
+            "block": {
+              "type": "ev3_display_clear",
+              "next": {
+                "block": {
+                  "type": "ev3_display_number",
+                  "fields": {
+                    "X": 0,
+                    "Y": 0,
+                    "FONT": "0",
+                    "DECIMALS": 1
+                  },
+                  "inputs": {
+                    "VALUE": {
+                      "block": {
+                        "type": "procedures_callreturn",
+                        "extraState": {
+                          "name": "Suma y diferencia",
+                          "params": [
+                            "Valor 1",
+                            "Valor 2"
+                          ],
+                          "outputs": [
+                            "Suma",
+                            "Diferencia"
+                          ],
+                          "output": 0
+                        },
+                        "inputs": {
+                          "ARG0": {
+                            "shadow": {
+                              "type": "math_number",
+                              "fields": {
+                                "NUM": 440
+                              }
+                            }
+                          },
+                          "ARG1": {
+                            "shadow": {
+                              "type": "math_number",
+                              "fields": {
+                                "NUM": 220
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "ev3_display_number",
+                      "fields": {
+                        "X": 0,
+                        "Y": 32,
+                        "FONT": "0",
+                        "DECIMALS": 1
+                      },
+                      "inputs": {
+                        "VALUE": {
+                          "block": {
+                            "type": "procedures_callreturn",
+                            "extraState": {
+                              "name": "Suma y diferencia",
+                              "params": [
+                                "Valor 1",
+                                "Valor 2"
+                              ],
+                              "outputs": [
+                                "Suma",
+                                "Diferencia"
+                              ],
+                              "output": 1
+                            },
+                            "inputs": {
+                              "ARG0": {
+                                "shadow": {
+                                  "type": "math_number",
+                                  "fields": {
+                                    "NUM": 440
+                                  }
+                                }
+                              },
+                              "ARG1": {
+                                "shadow": {
+                                  "type": "math_number",
+                                  "fields": {
+                                    "NUM": 220
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "ev3_tone",
+                          "fields": {
+                            "VOLUME": 25
+                          },
+                          "inputs": {
+                            "FREQUENCY": {
+                              "shadow": {
+                                "type": "math_number",
+                                "fields": {
+                                  "NUM": 660
+                                }
+                              }
+                            },
+                            "MS": {
+                              "shadow": {
+                                "type": "math_number",
+                                "fields": {
+                                  "NUM": 400
+                                }
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "ev3_wait_seconds",
+                              "inputs": {
+                                "SECONDS": {
+                                  "shadow": {
+                                    "type": "math_number",
+                                    "fields": {
+                                      "NUM": 2
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "procedures_defreturn",
+          "x": 650,
+          "y": 35,
+          "fields": {
+            "NAME": "Suma y diferencia"
+          },
+          "extraState": {
+            "params": [
+              {
+                "id": "multi-valor1",
+                "name": "Valor 1"
+              },
+              {
+                "id": "multi-valor2",
+                "name": "Valor 2"
+              }
+            ],
+            "outputs": [
+              "Suma",
+              "Diferencia"
+            ]
+          },
+          "inputs": {
+            "RETURN": {
+              "block": {
+                "type": "ev3_op_add",
+                "inputs": {
+                  "A": {
+                    "block": {
+                      "type": "ev3_argument",
+                      "extraState": {
+                        "name": "Valor 1",
+                        "parameterId": "multi-valor1"
+                      },
+                      "fields": {
+                        "ARG_NAME": "Valor 1"
+                      }
+                    }
+                  },
+                  "B": {
+                    "block": {
+                      "type": "ev3_argument",
+                      "extraState": {
+                        "name": "Valor 2",
+                        "parameterId": "multi-valor2"
+                      },
+                      "fields": {
+                        "ARG_NAME": "Valor 2"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "RETURN1": {
+              "block": {
+                "type": "ev3_op_sub",
+                "inputs": {
+                  "A": {
+                    "block": {
+                      "type": "ev3_argument",
+                      "extraState": {
+                        "name": "Valor 1",
+                        "parameterId": "multi-valor1"
+                      },
+                      "fields": {
+                        "ARG_NAME": "Valor 1"
+                      }
+                    }
+                  },
+                  "B": {
+                    "block": {
+                      "type": "ev3_argument",
+                      "extraState": {
+                        "name": "Valor 2",
+                        "parameterId": "multi-valor2"
+                      },
+                      "fields": {
+                        "ARG_NAME": "Valor 2"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

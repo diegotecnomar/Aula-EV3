@@ -1,0 +1,30 @@
+{
+  "documentationRevision": "2026-11-15",
+  "ebl": {
+    "application": "0.25.6",
+    "sourceCommit": "da5565c271c3b5c53779a6f2dad91fb28a8f2913",
+    "publicSiteDeployment": "not verified; not managed by current Sites account"
+  },
+  "eblrt": {
+    "application": "0.34.2-ev3rt.1",
+    "siteBaseline": "48467411cb287f76bb465d246e8b604655ca48ea",
+    "bridgeFeature": 13,
+    "bridgeBuild": "2026-11-13-pid-motor1",
+    "windowsApplication": "0.3.5"
+  },
+  "os": "No OS binary redistribution added. OS build, patching and licensing review are separate.",
+  "eblrtPublicDocumentation": {
+    "revision": "2026-12-02",
+    "web": "0.34.6-ev3rt.1",
+    "windows": "0.3.6",
+    "bridgeFeature": 14,
+    "bridgeBuild": "2026-12-01-sensor-ready1",
+    "bridgeVariants": [
+      "Cygwin",
+      "WSL"
+    ],
+    "recommendedOS": "official EV3RT 1.2",
+    "repositorySource": "targets/eblrt-web remains 0.34.4-ev3rt.1",
+    "index": "https://ev3rt-block-lab-private.davinichi-9576.chatgpt.site/documentation.html"
+  }
+}

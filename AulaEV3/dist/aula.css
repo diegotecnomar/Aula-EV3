@@ -1,0 +1,157 @@
+﻿:root {
+  --tajo-dark: #23272f;
+  --tajo-panel: #2a2e36;
+  --tajo-control: #343a44;
+  --tajo-line: #4a5463;
+  --tajo-text: #f0f3f8;
+  --tajo-muted: #bec9d7;
+  --tajo-blue: #83b9e8;
+}
+html[lang="es"] body {
+  background: var(--tajo-dark);
+  font-family: system-ui, "Segoe UI", sans-serif;
+}
+html[lang="es"] body header {
+  min-height: 60px;
+  height: auto;
+  padding: 7px 16px;
+  background: var(--tajo-dark);
+  border-color: #3a404b;
+  color: var(--tajo-text);
+}
+.aula-wordmark { display: flex; align-items: center; gap: .75rem; }
+.aula-emblem { width: 58px; height: 40px; object-fit: contain; background: white; border-radius: 5px; }
+.tajo-brand-text { display: grid; line-height: 1.15; gap: .2rem; }
+.tajo-brand-text strong { color: var(--tajo-text); font-size: 19px; }
+html[lang="es"] .tajo-brand-text small { display: block; color: var(--tajo-muted); font-size: 11px; }
+html[lang="es"] body .language-switch[hidden] { display: none; }
+html[lang="es"] body .projectbar {
+  height: auto;
+  min-height: 78px;
+  padding: 7px 16px;
+  background: var(--tajo-dark);
+  border-bottom: 1px solid #3a404b;
+  color: var(--tajo-text);
+}
+html[lang="es"] body .projectbar label,
+html[lang="es"] body .save-state { color: var(--tajo-muted); }
+html[lang="es"] body .projectbar input {
+  color: var(--tajo-text);
+  border-bottom-color: var(--tajo-line);
+}
+html[lang="es"] body :is(.project-actions > button,.save-action > button,.header-right > button,.header-right > details > summary) {
+  color: var(--tajo-text);
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 5px;
+}
+html[lang="es"] body :is(.project-actions > button,.save-action > button,.header-right > button,.header-right > details > summary):hover:not(:disabled) {
+  background: var(--tajo-control);
+  border-color: var(--tajo-line);
+}
+html[lang="es"] body .project-actions button:has(.tajo-tool-icon) {
+  min-width: 62px;
+  min-height: 54px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 13px;
+}
+.tajo-tool-icon { width: 23px; height: 23px; fill: none; stroke: var(--tajo-blue); stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.header-right .tajo-tool-icon { width: 19px; height: 19px; }
+.header-right > button:has(.tajo-tool-icon) { display: inline-flex; align-items: center; gap: .45rem; }
+#loadProject .tajo-tool-icon { stroke: #e8ba72; }
+#saveProject .tajo-tool-icon { stroke: #90d9aa; }
+#openHistory .tajo-tool-icon, #restorePrevious .tajo-tool-icon { stroke: #c8b3ed; }
+#aulaSensors .tajo-tool-icon { stroke: #76cfd2; }
+html[lang="es"] body .projectbar select { color: var(--tajo-text); background: var(--tajo-control); border-color: var(--tajo-line); }
+html[lang="es"] body main { background: var(--tajo-dark); }
+html[lang="es"] body .editor { border-color: var(--tajo-line); }
+html[lang="es"] body .editor-toolbar { color: var(--tajo-text); background: var(--tajo-panel); border-color: var(--tajo-line); }
+html[lang="es"] body #blocklyDiv .blocklyToolbox,
+html[lang="es"] body #blocklyDiv .blocklyToolboxDiv {
+  background: var(--tajo-panel) !important;
+  border-right: 5px solid var(--tajo-line) !important;
+  padding: 12px 10px;
+}
+html[lang="es"] body #blocklyDiv .blocklyToolbox::before,
+html[lang="es"] body #blocklyDiv .blocklyToolboxDiv::before {
+  content: "Biblioteca de bloques";
+  display: block;
+  padding: 8px 7px 12px;
+  color: var(--tajo-text);
+  font-weight: 750;
+  font-size: 15px;
+}
+html[lang="es"] body .blocklyToolboxCategory,
+html[lang="es"] body .blocklyTreeRow { background-color: var(--tajo-control); border-radius: 4px; margin-bottom: 4px; }
+html[lang="es"] body .blocklyToolboxCategory[aria-selected="true"],
+html[lang="es"] body .blocklyTreeSelected { background: #455369 !important; }
+html[lang="es"] body .blocklyToolboxCategoryLabel,
+html[lang="es"] body .blocklyTreeLabel { color: var(--tajo-text) !important; font-size: 13px; font-weight: 650; }
+.aula-category { display: inline-grid; place-items: center; width: 1.35rem; height: 1.35rem; margin-inline-end: .36rem; vertical-align: middle; color: var(--tajo-blue); }
+.aula-category svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+html[lang="es"] body footer { background: var(--tajo-dark); color: var(--tajo-muted); }
+.aula-license { color: var(--tajo-blue); }
+:focus-visible { outline: 2px solid var(--tajo-blue); outline-offset: 2px; }
+@media (max-width: 730px) {
+  html[lang="es"] body header { flex-wrap: wrap; }
+  html[lang="es"] body .header-right { margin-left: 0; gap: .25rem; flex-wrap: wrap; }
+  html[lang="es"] body .projectbar { min-height: 0; }
+  html[lang="es"] body .project-actions { flex-wrap: wrap; }
+  html[lang="es"] body #blocklyDiv .blocklyToolbox::before,
+  html[lang="es"] body #blocklyDiv .blocklyToolboxDiv::before { font-size: 12px; }
+}
+
+/* Barra compacta y secciones independientes del panel del EV3. */
+#fileMenu[hidden], [data-panel-section][hidden] { display: none !important; }
+html[lang="es"] body .projectbar { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .8rem; }
+html[lang="es"] body .project-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem; }
+html[lang="es"] body .project-actions button:has(.tajo-tool-icon) { min-height: 36px; min-width: 0; flex-direction: row; gap: .3rem; padding: .35rem .5rem; }
+html[lang="es"] body .project-actions .tajo-tool-icon { width: 18px; height: 18px; }
+.transfer-card:has(> [data-panel-section="connection"][hidden]):has(> [data-panel-section="transfer"][hidden]) { display: none; }
+/* Lecturas compactas siempre a mano junto a la biblioteca de bloques. */
+html[lang="es"] body .editor { position: relative; }
+#fixedSensors { position: absolute; z-index: 4; left: 7px; bottom: 8px; width: 150px; max-height: 36%; overflow: auto; margin: 0; padding: 8px; border: 1px solid #536173; border-radius: 6px; background: #2a2e36; color: #f0f3f8; font-size: 11px; }
+#fixedSensors[hidden] { display: none; }
+#fixedSensors .section-label { color: #f0f3f8; font-size: 11px; }
+#fixedSensors > p.micro { display: none; }
+#fixedSensors .monitor-actions { display: flex; flex-wrap: wrap; gap: 4px; margin: 5px 0; }
+#fixedSensors .monitor-actions button { padding: 3px 5px; font-size: 10px; }
+#fixedSensors .monitor-actions label { font-size: 10px; }
+#fixedSensors dl { margin: 0; }
+#fixedSensors dl > div { padding: 3px 0; border-color: #536173; }
+#fixedSensors dt, #fixedSensors dd { font-size: 10px; color: #f0f3f8; }
+#fixedSensors dt small { color: #bec9d7; }
+#logDialog { width: min(760px, 90vw); max-height: 80vh; border: 0; border-radius: 10px; padding: 18px; }
+#logDialog::backdrop { background: #0008; }
+.log-dialog-heading { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 12px; }
+#logDialog pre { max-height: 50vh; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Reservar espacio bajo las categorías para las lecturas del EV3. */
+html[lang="es"] body #blocklyDiv .blocklyToolbox,
+html[lang="es"] body #blocklyDiv .blocklyToolboxDiv { max-height: calc(100% - 190px) !important; overflow-y: auto !important; }
+#fixedSensors { z-index: 1000; left: 3px; bottom: 3px; width: 184px; max-height: 185px; }
+#fixedSensors dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 6px; }
+#fixedSensors dl > div { min-width: 0; align-items: flex-start; }
+#fixedSensors dt small { display: none; }
+#fixedSensors dd { margin: 0; white-space: nowrap; }
+@media (max-height: 650px) { #fixedSensors { max-height: 150px; } html[lang="es"] body #blocklyDiv .blocklyToolbox, html[lang="es"] body #blocklyDiv .blocklyToolboxDiv { max-height: calc(100% - 155px) !important; } }
+
+/* Lecturas ampliadas para que se vean desde el puesto de trabajo. */
+#fixedSensors { width: 250px; max-height: 270px; padding: 10px; font-size: 13px; }
+#fixedSensors .section-label { font-size: 13px; line-height: 1.3; }
+#fixedSensors .monitor-actions { gap: 7px; margin: 8px 0; }
+#fixedSensors .monitor-actions button, #fixedSensors .monitor-actions label { font-size: 12px; }
+#fixedSensors .monitor-actions button { padding: 5px 8px; }
+#fixedSensors dt, #fixedSensors dd { font-size: 12px; line-height: 1.4; }
+#fixedSensors dl > div { padding: 5px 0; }
+html[lang="es"] body #blocklyDiv .blocklyToolbox,
+html[lang="es"] body #blocklyDiv .blocklyToolboxDiv { max-height: calc(100% - 255px) !important; }
+@media (max-height: 650px) {
+ #fixedSensors { max-height: 180px; }
+ html[lang="es"] body #blocklyDiv .blocklyToolbox,
+ html[lang="es"] body #blocklyDiv .blocklyToolboxDiv { max-height: calc(100% - 185px) !important; }
+}

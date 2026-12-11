@@ -1,0 +1,37 @@
+name: Preparar descargas
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Versión de la descarga (por ejemplo, v1.0.0)'
+        required: true
+        default: 'v1.0.0'
+permissions:
+  contents: write
+jobs:
+  empaquetar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar paquetes y comprobar Electron
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 -o /tmp/electron.zip https://github.com/electron/electron/releases/download/v45.7.0/electron-v45.7.0-linux-x64.zip
+          echo '12d485d751fd7b301898d7186704f8826e639d9d246be12edc7f3bb0090e768d  /tmp/electron.zip' | sha256sum -c -
+          mkdir -p /tmp/aula-linux /tmp/aula-windows
+          cp -a AulaEV3 /tmp/aula-linux/
+          mkdir -p /tmp/aula-linux/AulaEV3/runtime-linux-x64
+          unzip -q /tmp/electron.zip -d /tmp/aula-linux/AulaEV3/runtime-linux-x64
+          cp -a AulaEV3 /tmp/aula-windows/
+          (cd /tmp/aula-linux && zip -qr "$GITHUB_WORKSPACE/Aula_EV3_Linux_x86_64.zip" AulaEV3)
+          (cd /tmp/aula-windows && zip -qr "$GITHUB_WORKSPACE/Aula_EV3_Windows.zip" AulaEV3)
+          sha256sum Aula_EV3_Linux_x86_64.zip Aula_EV3_Windows.zip > SHA256SUMS.txt
+      - name: Publicar descarga
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9.-]+)?$ ]] || { echo 'Usa una versión como v1.0.0'; exit 1; }
+          gh release create "$RELEASE_VERSION" Aula_EV3_Linux_x86_64.zip Aula_EV3_Windows.zip SHA256SUMS.txt --title "Aula EV3 $RELEASE_VERSION" --notes "Descarga el ZIP de tu sistema y sigue las instrucciones del repositorio."
