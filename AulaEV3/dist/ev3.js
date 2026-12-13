@@ -934,9 +934,10 @@ export class EV3Connection {
   // BluetoothはOSでペアリング済みのシリアルポートを、ユーザー操作で選択して開く。
   async connect(transport='bluetooth'){
     if(this.port||this.device)throw Error('接続中です。先に切断してください。');
-    if(!['bluetooth','usb'].includes(transport))throw Error('接続方式を選んでください。');
+    if(!['bluetooth','usb','direct'].includes(transport))throw Error('接続方式を選んでください。');
     if(!this.platform.isSecureContext)throw Error('HTTPSのページ、またはlocalhostで開いてください。');
     if(transport==='usb')return this.connectUSB();
+    if(transport==='direct')return this.connectDirect();
     const serial=this.platform.navigator?.serial;
     if(!serial)throw Error('このブラウザではBluetooth接続を使えません。Chromeで開いてください。');
     // SPP (0x1101) ports are included by default, including unmapped ChromeOS RFCOMM ports.
@@ -946,6 +947,20 @@ export class EV3Connection {
     this.writer=port.writable.getWriter();this.reader=port.readable.getReader();
     this.log('接続',JSON.stringify(port.getInfo()));
     this.pump=this.readLoop();this.changed(true);
+  }
+  async connectDirect(){
+    const bridge=this.platform.aulaBluetooth;
+    if(!bridge?.available)throw Error('Bluetooth directo solo está disponible en la aplicación de escritorio para Linux.');
+    const address=this.platform.document.getElementById('directAddress').value.trim();
+    if(!/^(?:[0-9a-f]{2}:){5}[0-9a-f]{2}$/i.test(address))throw Error('Introduce la dirección Bluetooth del EV3, por ejemplo 00:16:53:65:24:EE.');
+    this.framer=new Framer(f=>this.receive(f));
+    this.directUnsubscribe=bridge.onEvent(message=>{
+      if(message.event==='data' && this.port && !this.closing){const bytes=Uint8Array.from(atob(message.data), c=>c.charCodeAt(0));this.framer.push(bytes);}
+      else if((message.event==='closed'||message.event==='error') && this.port && !this.closing){this.fail(Error('Se ha perdido la conexión Bluetooth directa. '+(message.message||'')));void this.close();}
+    });
+    try{await bridge.connect(address);}catch(e){this.directUnsubscribe();this.directUnsubscribe=null;throw e;}
+    this.transport='direct';this.port={direct:true};this.closing=false;this.writer={write:bytes=>bridge.write(bytes)};
+    this.log('Bluetooth directo',address);this.changed(true);
   }
   // USBのデバイス選択・受信・切断処理を登録する。HID末尾の埋め草はパケットへ混ぜない。
   async connectUSB(){
@@ -1003,6 +1018,7 @@ export class EV3Connection {
       this.changed(false);this.log('切断','USBを切断しました。EV3本体から保存したプログラムを起動できます。');return;
     }
     if(!this.port)return;
+    if(this.transport==='direct'){this.closing=true;this.fail(Error('Conexión Bluetooth directa cerrada.'));this.port=null;this.writer=null;this.directUnsubscribe?.();this.directUnsubscribe=null;await this.platform.aulaBluetooth.close();this.changed(false);return;}
     this.closing=true;const port=this.port;
     this.fail(Error('接続を切断しました。'));
     try {await this.reader.cancel();await this.pump;}catch{}

@@ -611,7 +611,7 @@ function updateButtons(){
   $('transfer').disabled=busy || !connection.connected || !lastBuild || !validName || !validFolder;
   $('transferRun').disabled=$('transfer').disabled;$('stopProgram').disabled=busy||!connection.connected;
   $('exportCsv').disabled=busy||!connection.connected;$('readSensors').disabled=busy||!connection.connected;$('autoSensors').disabled=!connection.connected;
-  $('connect').disabled=busy||!isSecureContext||!($('connectionMethod').value==='usb'?navigator.hid:navigator.serial);$('disconnect').disabled=busy;$('downloadRbf').disabled=busy || !lastBuild || !validName || !validFolder;
+  $('connect').disabled=busy||!isSecureContext||!($('connectionMethod').value==='usb'?navigator.hid:$('connectionMethod').value==='direct'?globalThis.aulaBluetooth?.available:navigator.serial);$('disconnect').disabled=busy;$('downloadRbf').disabled=busy || !lastBuild || !validName || !validFolder;
   $('recordCounts').disabled=busy || !connection.connected;
   $('readCounts').disabled=busy || !connection.connected || !baselineCounts;
   $('readTiming').disabled=busy || !connection.connected || !lastBuild?.diagnosticPath;
@@ -1021,7 +1021,7 @@ $('fileInput').onchange=async e=>{
 let savedPath='';
 $('connect').onclick=async()=>{
   const method=$('connectionMethod').value;
-  busy=true;connecting=true;updateButtons();connectFeedback(method==='usb'?'USBケーブルをEV3のPC端子につなぎ、選択画面でEV3を選んでください。':'EV3のBluetoothシリアルポートを選んでください。');
+  busy=true;connecting=true;updateButtons();connectFeedback(method==='direct'?'Conectando por Bluetooth directo (experimental)…':method==='usb'?'USBケーブルをEV3のPC端子につなぎ、選択画面でEV3を選んでください。':'EV3のBluetoothシリアルポートを選んでください。');
   try{await connection.connect(method);const fw=await connection.ping();$('brickLabel').textContent=`${method==='usb'?'USB':'Bluetooth'} / EV3 / ${fw || '標準ファームウェア'}`;connectFeedback('EV3を確認しました。「転送・照合」で本体に保存できます。');}
   catch(e){log('エラー',`${e.name}: ${e.message}`);connectFeedback(e.name==='NotFoundError'?'接続先の選択をキャンセルしました。':e.name==='SecurityError'||e.name==='NotAllowedError'?'接続が許可されませんでした。Chromeでサイトを直接開き、サイトや学校の端末の接続許可を確認してください。'+e.message:e.message,true);await connection.close();}
   finally{connecting=false;busy=false;updateButtons();}
@@ -1054,9 +1054,16 @@ $('logDialog').addEventListener('close',()=>{$('logContent').hidden=true;$('togg
 $('clearLog').onclick=()=>{logs.length=0;$('log').textContent='';$('lastLog').textContent='ログを消去しました';};
 $('saveLog').onclick=()=>download(JSON.stringify({appVersion:VERSION,time:new Date().toISOString(),userAgent:navigator.userAgent,secureContext:isSecureContext,serialSupported:!!navigator.serial,hidSupported:!!navigator.hid,connectionMethod:connection.transport,project:project(),log:logs},null,2),'ev3-test-log.json','application/json');
 new ResizeObserver(()=>Blockly.svgResize(workspace)).observe($('blocklyDiv'));
+if(globalThis.aulaBluetooth?.available){
+ const option=document.createElement('option');option.value='direct';option.textContent='Bluetooth directo (experimental, Linux)';$('connectionMethod').appendChild(option);
+ const label=document.createElement('label');label.id='directAddressLabel';label.hidden=true;label.textContent='Dirección Bluetooth del EV3';
+ const input=document.createElement('input');input.id='directAddress';input.placeholder='00:16:53:65:24:EE';input.autocomplete='off';input.value=localStorage.getItem('aula-direct-address')||'';input.onchange=()=>localStorage.setItem('aula-direct-address',input.value.trim());label.appendChild(input);$('connectionMethod').parentElement.appendChild(label);
+}
 function updateConnectionInfo(){
  const usb=$('connectionMethod').value==='usb';
- $('environment').textContent=!isSecureContext?'HTTPSで開いてください。':usb?(!navigator.hid?'USB接続に非対応です。パソコン／ChromebookのChromeで開いてください。':'USBケーブルをEV3のPC端子につないでください。接続時にEV3を選択します。学校の端末では利用許可が必要な場合があります。'):(!navigator.serial?'Bluetooth接続に非対応です。Chromeで開いてください。':'Windows／ChromebookのBluetooth設定でEV3をペアリングし、シリアルポートを選びます。');
+ const direct=$('connectionMethod').value==='direct';
+ if($('directAddressLabel'))$('directAddressLabel').hidden=!direct;
+ $('environment').textContent=direct?'Experimental: empareja el EV3 en Linux e introduce su dirección Bluetooth. Necesita Python 3 y acceso a Bluetooth.':!isSecureContext?'HTTPSで開いてください。':usb?(!navigator.hid?'USB接続に非対応です。パソコン／ChromebookのChromeで開いてください。':'USBケーブルをEV3のPC端子につないでください。接続時にEV3を選択します。学校の端末では利用許可が必要な場合があります。'):(!navigator.serial?'Bluetooth接続に非対応です。Chromeで開いてください。':'Windows／ChromebookのBluetooth設定でEV3をペアリングし、シリアルポートを選びます。');
  if(!connection.connected)$('brickLabel').textContent=(usb?'USB':'Bluetooth')+' / 標準EV3';
  updateButtons();
 }

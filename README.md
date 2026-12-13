@@ -35,7 +35,9 @@ El lanzador usa `--no-sandbox` para funcionar en sistemas Linux que restringen e
 
 Si Linux detecta el robot pero no permite abrirlo, un administrador puede ejecutar una vez por ordenador `./Configurar-USB-Linux.sh`. La regla se limita al EV3 estándar; después, desconecta y vuelve a conectar el cable. Si no tienes acceso de administrador, consulta al responsable TIC. El acceso depende de la configuración de cada equipo.
 
-La conexión Bluetooth está disponible como opción experimental: empareja primero el EV3 desde el sistema. En Linux puede ser necesario configurar un puerto serie RFCOMM y sus permisos. Su funcionamiento depende del equipo y no está verificado en todas las configuraciones.
+En la aplicación Linux está disponible **Bluetooth directo (experimental)**: empareja el EV3, selecciona esta opción e introduce su dirección Bluetooth. Necesita Python 3 y acceso a Bluetooth; no requiere crear manualmente un puerto RFCOMM. La conexión se ha probado con un EV3, pero aún no en los equipos del instituto.
+
+La conexión Bluetooth mediante puerto serie también está disponible: empareja primero el EV3 desde el sistema. En Linux puede ser necesario configurar un puerto serie RFCOMM y sus permisos. Su funcionamiento depende del equipo y no está verificado en todas las configuraciones.
 
 ## Guardado y seguridad
 
