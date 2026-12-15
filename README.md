@@ -22,9 +22,11 @@ El lanzador usa `--no-sandbox` para funcionar en sistemas Linux que restringen e
 
 ### Windows
 
-1. Descarga `Aula_EV3_Windows.zip` y extrae su contenido.
-2. En la carpeta `AulaEV3`, ejecuta `Iniciar-Windows.exe` y mantén abierta su ventana mientras usas el programa.
-3. Se abrirá la dirección local `http://localhost:8765/`. Para conectar el EV3 por USB, usa un navegador compatible con WebHID, como Chrome o Chromium. Esta versión de Windows sí necesita navegador.
+1. Descarga `Aula_EV3_Windows_portable.zip` y extrae su contenido.
+2. En la carpeta `AulaEV3`, ejecuta `Iniciar-Windows.bat`. Se abre una ventana propia y no es necesario instalar ni abrir Chrome.
+3. Mantén juntas las carpetas `dist`, `desktop` y `runtime-win32-x64`. La aplicación ofrece conexión USB y Bluetooth mediante puerto serie COM. Bluetooth directo experimental está disponible solamente en Linux.
+
+La versión de Windows no se ha probado aún con un EV3 físico.
 
 ## Conectar el EV3
 
@@ -45,6 +47,6 @@ El autoguardado pertenece al perfil del usuario y al equipo; para trasladar proy
 
 ## Código y licencias
 
-El directorio `AulaEV3` contiene la aplicación y sus lanzadores. El archivo [LICENSE.txt](LICENSE.txt) conserva la licencia original **Block Lab Educational Use License 1.0**, que permite el uso, la modificación y la redistribución gratuita con fines educativos bajo sus condiciones; no es una licencia de código abierto según la definición de la OSI. Conserva los avisos y consulta también [las atribuciones de terceros](AulaEV3/dist/THIRD_PARTY.txt) y [las licencias de Blockly](AulaEV3/dist/vendor/LICENSE). El motor Electron y sus licencias se incluyen en el paquete Linux.
+El directorio `AulaEV3` contiene la aplicación y sus lanzadores. El archivo [LICENSE.txt](LICENSE.txt) conserva la licencia original **Block Lab Educational Use License 1.0**, que permite el uso, la modificación y la redistribución gratuita con fines educativos bajo sus condiciones; no es una licencia de código abierto según la definición de la OSI. Conserva los avisos y consulta también [las atribuciones de terceros](AulaEV3/dist/THIRD_PARTY.txt) y [las licencias de Blockly](AulaEV3/dist/vendor/LICENSE). El motor Electron y sus licencias se incluyen en los paquetes de Linux y Windows.
 
 Aula EV3 modifica la interfaz, las traducciones, el acceso a sensores y los lanzadores de EV3 Block Lab. Los manuales originales y parte de la ayuda avanzada pueden estar en japonés o inglés.
